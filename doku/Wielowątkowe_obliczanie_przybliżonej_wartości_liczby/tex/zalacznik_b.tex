@@ -1,0 +1,26 @@
+\newpage
+\refstepcounter{section}
+\section*{Załącznik B. Skrypt benchmark.py}
+\addcontentsline{toc}{section}{Załącznik B. Skrypt benchmark.py}
+\label{app:benchmark}
+
+Pełny kod skryptu automatyzującego pomiary przedstawia listing~\ref{lst:benchmark}.
+
+\lstinputlisting[language=Python,caption={Pełny kod skryptu benchmark.py},label={lst:benchmark}]{kod/benchmark.py}
+
+\subsection{Uruchomienie i kluczowe fragmenty}
+\label{sec:b1}
+
+Przed pierwszym uruchomieniem należy zainstalować bibliotekę Matplotlib poleceniem \texttt{py -m pip install matplotlib}. Wywołanie przez \texttt{py -m pip} działa także wtedy, gdy samo polecenie \texttt{pip} nie znajduje się w~zmiennej PATH. Plik w~edytorze VS Code trzeba zapisać (Ctrl+S) przed uruchomieniem, inaczej interpreter wykona starą zawartość z~dysku. Skrypt oczekuje pliku \texttt{pi\_calc.exe} w~tym samym katalogu (linia~8, sprawdzenie w~liniach~17--18).
+
+Każdy z~150 pomiarów to osobne uruchomienie programu. Listing~\ref{lst:bench_subprocess} pokazuje wywołanie \texttt{subprocess.run} (linie~26--32): argumenty $N$ i~$T$ przekazywane są jako lista (linia~27), a~\texttt{check=True} (linia~31) przerywa badanie, gdy program zwróci kod błędu.
+
+\lstinputlisting[language=Python,firstline=26,lastline=32,firstnumber=26,caption={Uruchamianie programu przez subprocess},label={lst:bench_subprocess}]{kod/benchmark.py}
+
+Wynik odczytywany jest wyrażeniami regularnymi (linie~34--35), co przedstawia listing~\ref{lst:bench_regex}. Brak dopasowania zgłaszany jest wyjątkiem (linie~37--40), a~dopasowane napisy zamieniane są na liczby (linie~42--43).
+
+\lstinputlisting[language=Python,firstline=34,lastline=43,firstnumber=34,caption={Parsowanie wyjścia programu},label={lst:bench_regex}]{kod/benchmark.py}
+
+Po zapisie danych do CSV (linie~50--53) powstaje wykres. Jak pokazuje listing~\ref{lst:bench_plot}, dla każdego $N$ rysowana jest osobna krzywa (linie~66--70), a~obraz zapisywany jest w~rozdzielczości 300~dpi (linia~80) przed jego wyświetleniem (linia~82).
+
+\lstinputlisting[language=Python,firstline=65,lastline=82,firstnumber=65,caption={Generowanie wykresu w bibliotece Matplotlib},label={lst:bench_plot}]{kod/benchmark.py}

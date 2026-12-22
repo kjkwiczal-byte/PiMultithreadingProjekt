@@ -1,0 +1,14 @@
+[0] Config.pm:344> INFO - This is Biber 2.24
+[0] Config.pm:347> INFO - Logfile is 'dokument.blg'
+[191] biber-MSWIN64:357> INFO - === 
+[249] Biber.pm:434> INFO - Reading 'dokument.bcf'
+[436] Biber.pm:1017> INFO - Found 16 citekeys in bib section 0
+[467] Biber.pm:4507> INFO - Processing section 0
+[485] Biber.pm:4700> INFO - Looking for bibtex file 'bibliografia.bib' for section 0
+[585] bibtex.pm:1752> INFO - LaTeX decoding ...
+[609] bibtex.pm:1558> INFO - Found BibTeX data source 'bibliografia.bib'
+[702] UCollate.pm:95> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[702] UCollate.pm:95> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
+[703] Biber.pm:4336> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'pl-PL'
+[721] bbl.pm:707> INFO - Writing 'dokument.bbl' with encoding 'UTF-8'
+[727] bbl.pm:810> INFO - Output to dokument.bbl

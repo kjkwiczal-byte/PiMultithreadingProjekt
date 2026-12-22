@@ -1,0 +1,64 @@
+% ======================================================================
+% Gotowe tabele LaTeX wygenerowane bezposrednio z wyniki_pi.csv
+% Wymagane pakiety w preambule: booktabs, longtable, array
+% ======================================================================
+
+% --- TABELA 4.1: Wybrane wyniki pomiarow i przyspieszenie S = t_1 / t_T ---
+\begin{table}[htbp]
+\centering
+\caption{Porównanie czasów obliczeń oraz przyspieszenia $S = t_1 / t_T$ dla wybranych liczb wątków i trzech rozmiarów podziału $N$}
+\label{tab:wyniki_wybrane}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{r rr rr rr}
+\toprule
+ & \multicolumn{2}{c}{$N = 10^{8}$} & \multicolumn{2}{c}{$N = 10^{9}$} & \multicolumn{2}{c}{$N = 3\cdot 10^{9}$} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+$T$ & Czas [s] & $S$ & Czas [s] & $S$ & Czas [s] & $S$ \\
+\midrule
+1 & 0,178479 & 1,00$\times$ & 1,570620 & 1,00$\times$ & 4,656293 & 1,00$\times$ \\
+2 & 0,093784 & 1,90$\times$ & 0,850703 & 1,85$\times$ & 2,669882 & 1,74$\times$ \\
+3 & 0,057500 & 3,10$\times$ & 0,600754 & 2,61$\times$ & 1,884432 & 2,47$\times$ \\
+4 & 0,050044 & 3,57$\times$ & 0,459376 & 3,42$\times$ & 1,576084 & 2,95$\times$ \\
+6 & 0,041845 & 4,27$\times$ & 0,458222 & 3,43$\times$ & 1,096277 & 4,25$\times$ \\
+8 & 0,034361 & 5,19$\times$ & 0,326874 & 4,80$\times$ & 1,041579 & 4,47$\times$ \\
+10 & 0,032267 & 5,53$\times$ & 0,311932 & 5,04$\times$ & 0,790447 & 5,89$\times$ \\
+12 & 0,037451 & 4,77$\times$ & 0,264384 & 5,94$\times$ & 0,843882 & 5,52$\times$ \\
+16 & 0,031845 & 5,60$\times$ & 0,261807 & 6,00$\times$ & 0,757536 & 6,15$\times$ \\
+21 & 0,026891 & 6,64$\times$ & 0,253201 & 6,20$\times$ & 0,714256 & 6,52$\times$ \\
+32 & 0,031566 & 5,65$\times$ & 0,242822 & 6,47$\times$ & 0,743257 & 6,26$\times$ \\
+45 & 0,026357 & 6,77$\times$ & 0,286500 & 5,48$\times$ & 0,797917 & 5,84$\times$ \\
+50 & 0,026865 & 6,64$\times$ & 0,246348 & 6,38$\times$ & 0,801635 & 5,81$\times$ \\
+\midrule
+\textbf{Min.} & 0,026357 ($T{=}45$) & \textbf{6,77$\times$} & 0,237806 ($T{=}18$) & \textbf{6,60$\times$} & 0,714256 ($T{=}21$) & \textbf{6,52$\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% --- TABELA 4.2: Podsumowanie statystyczne i estymacja prawa Amdahla ---
+\begin{table}[htbp]
+\centering
+\caption{Podsumowanie statystyczne wyników pomiarów, błędu bezwzględnego przybliżenia liczby $\pi$ oraz estymacji frakcji równoległej $p$ (prawo Amdahla)}
+\label{tab:wyniki_stat}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l rrr}
+\toprule
+Metryka & $N = 10^{8}$ & $N = 10^{9}$ & $N = 3\cdot 10^{9}$ \\
+\midrule
+Czas dla $T = 1$ [s] & 0,178479 & 1,570620 & 4,656293 \\
+Czas dla $T = 12$ [s] (przyspieszenie) & 0,037451 (4,77$\times$) & 0,264384 (5,94$\times$) & 0,843882 (5,52$\times$) \\
+Czas dla $T = 50$ [s] (przyspieszenie) & 0,026865 (6,64$\times$) & 0,246348 (6,38$\times$) & 0,801635 (5,81$\times$) \\
+Najkrótszy czas [s] (optym. $T$) & 0,026357 ($T=45$) & 0,237806 ($T=18$) & 0,714256 ($T=21$) \\
+Maks. przyspieszenie $S_{\max}$ & 6,77$\times$ & 6,60$\times$ & 6,52$\times$ \\
+Średnia dla $T \ge 12$ [s] & 0,031034 & 0,262364 & 0,831170 \\
+Mediana dla $T \ge 12$ [s] & 0,029854 & 0,253370 & 0,802744 \\
+Odch. stand. dla $T \ge 12$ [s] & 0,006726 & 0,026119 & 0,102276 \\
+Największy pik dla $T \ge 12$ [s] & 0,067933 ($T=31$) & 0,377471 ($T=34$) & 1,198462 ($T=38$) \\
+Maks. błąd $|\pi_{\text{obl}} - \pi|$ & $6,33\cdot 10^{-13}$ ($T=1$) & $1,98\cdot 10^{-13}$ ($T=5$) & $1,41\cdot 10^{-13}$ ($T=1$) \\
+Min. błąd $|\pi_{\text{obl}} - \pi|$ & $8,88\cdot 10^{-16}$ ($T=39$) & $0$ ($T=47$) & $8,88\cdot 10^{-16}$ ($T=15$) \\
+Frakcja $p$ wg Amdahla ($T = 6$) & 0,9187 & 0,8499 & 0,9175 \\
+Frakcja $p$ wg Amdahla ($T = 12$) & 0,8620 & 0,9073 & 0,8932 \\
+\bottomrule
+\end{tabular}
+\end{table}

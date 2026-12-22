@@ -1,0 +1,139 @@
+\newpage
+\section{Implementacja i wyniki badań}
+
+\subsection{Program main.cpp}
+
+Pełny kod programu przedstawia listing~\ref{lst:main}. Komentarze Doxygen \cite{doxygen} opisują plik (linie 1--8, \texttt{@file}, \texttt{@brief}), funkcję \texttt{calculatePi()} (linie 20--28, \texttt{@param}, \texttt{@return}) oraz funkcję \texttt{main()} (linie 77--87).
+
+\lstinputlisting[language=C++,caption={Pełny kod programu main.cpp},label={lst:main}]{kod/main.cpp}
+
+\subsubsection{Podział przedziału z resztą}
+
+W~liniach 35--36 pliku \texttt{main.cpp} wyznaczane są iloraz \texttt{chunkSize} i~reszta \texttt{remainder}. W~liniach 43--44 pierwsze \texttt{remainder} wątków otrzymuje po jednym dodatkowym podprzedziale, a~w~linii 57 koniec bloku staje się początkiem następnego. Fragment ten pokazuje listing~\ref{lst:main_podzial}.
+
+\lstinputlisting[language=C++,firstline=35,lastline=44,firstnumber=35,caption={Podział przedziału między wątki},label={lst:main_podzial}]{kod/main.cpp}
+
+\subsubsection{Wyrażenie lambda z sumą lokalną}
+
+Listing~\ref{lst:main_lambda} przedstawia funkcję roboczą. Zmienna \texttt{localSum} (linia 48) jest prywatna dla wątku, środek podprzedziału liczony jest w~linii 50, a~do współdzielonego wektora zapis następuje tylko raz, w~linii 53 \cite{cpplambda}.
+
+\lstinputlisting[language=C++,firstline=46,lastline=54,firstnumber=46,caption={Wyrażenie lambda obliczające sumę częściową},label={lst:main_lambda}]{kod/main.cpp}
+
+\subsubsection{Wątki, join i redukcja}
+
+Wektor wątków przygotowany jest w~liniach 32--33, a~każdy wątek startuje w~linii 56 przez \texttt{emplace\_back} \cite{cppthread}. Jak pokazuje listing~\ref{lst:main_join}, program czeka na wszystkie wątki (linie 61--65), po czym sumuje wyniki funkcją \texttt{std::accumulate} (linia 67) \cite{cppaccumulate} i~mnoży przez krok $h$ (linia 68). Pamięcią wektorów zarządza RAII.
+
+\lstinputlisting[language=C++,firstline=60,lastline=68,firstnumber=60,caption={Oczekiwanie na wątki i redukcja wyników},label={lst:main_join}]{kod/main.cpp}
+
+\subsubsection{Pomiar czasu}
+
+Zegar \texttt{std::chrono::steady\_clock} jest monotoniczny, więc zmiany czasu systemowego nie zakłócają pomiaru \cite{cppclock}. Start następuje w~linii 38, a~zakończenie i~przeliczenie na sekundy w~liniach 70--72 (listing~\ref{lst:main_czas}). Mierzony czas obejmuje tworzenie wątków, obliczenia, \texttt{join()} i~redukcję, ale nie start procesu ani alokację z~linii 31--33.
+
+\lstinputlisting[language=C++,firstline=70,lastline=73,firstnumber=70,caption={Zakończenie pomiaru czasu},label={lst:main_czas}]{kod/main.cpp}
+
+\subsubsection{Walidacja danych wejściowych}
+
+W~trybie CLI (listing~\ref{lst:main_cli}) odrzucane są napisy puste i~zaczynające się od minusa (linia 96), a~konwersję wykonują \texttt{std::stoull} i~\texttt{std::stoul} (linie 100--101) w~bloku \texttt{try} (linie 93--109).
+
+\lstinputlisting[language=C++,firstline=92,lastline=110,firstnumber=92,caption={Walidacja argumentów wiersza poleceń},label={lst:main_cli}]{kod/main.cpp}
+
+Tryb interaktywny (listing~\ref{lst:main_stdin}) wczytuje liczby do typu \texttt{long long} i~odrzuca błąd odczytu oraz wartości niedodatnie (linie 116 i~121--122). Ostatnia wspólna kontrola znajduje się w~liniach 133--136, a~wyniki wypisywane są w~liniach 141--145.
+
+\lstinputlisting[language=C++,firstline=111,lastline=127,firstnumber=111,caption={Tryb interaktywny ze standardowym wejściem},label={lst:main_stdin}]{kod/main.cpp}
+
+\subsection{Niezależny audyt krzyżowy w ChatGPT}
+\label{sec:audyt}
+
+Kod wygenerowany przez Gemini przekazano do oceny ChatGPT promptem P5-3 (listing~\ref{lst:prompt_p53}). Podsumowanie odpowiedzi widać na rys.~\ref{rys:chatgpt_podsumowanie}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{rys/chatgpt_podsumowanie.png}
+	\caption{Podsumowanie audytu programu w ChatGPT}\label{rys:chatgpt_podsumowanie}
+\end{figure}
+
+Oceny z~audytu przepisano do tabeli~\ref{tab:audyt}.
+
+\begin{table}[H]
+	\centering
+	\caption{Oceny z audytu ChatGPT}\label{tab:audyt}
+	\begin{tabular}{L{6.5cm}L{6.5cm}}
+		\toprule
+		\textbf{Obszar} & \textbf{Ocena}\\
+		\midrule
+		Poprawność matematyczna & Poprawna\\
+		Wyścigi danych i~zakleszczenia & Nie stwierdzono\\
+		False sharing & Możliwe, małe ryzyko\\
+		Zarządzanie pamięcią & Poprawne w~normalnym przebiegu\\
+		Podział pracy między wątki & Poprawny\\
+		Typy danych & Dobre, z~ograniczeniami precyzji\\
+		Walidacja danych & Wymaga poprawek\\
+		Biblioteki i~pomiar czasu & Poprawne\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Ocena końcowa ChatGPT brzmiała:
+\begin{quote}
+,,program jest dobrze zaprojektowany i~poprawnie realizuje równoległe całkowanie numeryczne. Najważniejsze elementy algorytmu, w~tym podział pracy z~uwzględnieniem reszty oraz niezależne sumy cząstkowe, zostały zaimplementowane prawidłowo. Nie wymaga przebudowy. Przed uznaniem go za w~pełni odporny na błędy warto jednak poprawić parsowanie argumentów, ograniczyć liczbę tworzonych wątków oraz zabezpieczyć program przed wyjątkiem podczas ich tworzenia.''
+\end{quote}
+
+Priorytety ulepszeń wskazane w~audycie: \textbf{wysoki} -- obsługa błędów tworzenia wątków \texttt{std::thread}; \textbf{średni} -- walidacja wewnątrz \texttt{calculatePi()} i~sumowanie kompensowane Kahana; \textbf{niski} -- ograniczenie false sharing i~dodatkowe testy wydajności. False sharing ma tu małe znaczenie, ponieważ każdy wątek zapisuje do \texttt{partialSums} tylko raz. Zalecenia nie zostały wdrożone w~badanej wersji (tabela~\ref{tab:rekomendacje}).
+
+\subsection{Skrypt benchmark.py}
+
+Skrypt \texttt{benchmark.py} uruchamia program dla wszystkich par $(N,T)$, odczytuje $\pi$ i~czas, zapisuje plik CSV oraz rysuje wykres \cite{python,matplotlib}. Jego pełny kod i~kluczowe fragmenty zawiera Załącznik~\ref{app:benchmark}. AI napisało poprawny skrypt. Napotkane problemy miały wyłącznie charakter środowiskowy i~zebrano je w~tabeli~\ref{tab:bledy}.
+
+\subsection{Wyniki pomiarów}
+\label{sec:wyniki}
+
+Zależność czasu od liczby wątków dla trzech wartości $N$ pokazuje rys.~\ref{rys:wykres_pi}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{rys/wykres_pi.png}
+	\caption{Czas obliczania liczby $\pi$ w zależności od liczby wątków}\label{rys:wykres_pi}
+\end{figure}
+
+Wybrane wyniki i~przyspieszenia zestawiono w~tabeli~\ref{tab:wyniki_wybrane}, podsumowanie statystyczne oraz estymacje prawa Amdahla w~tabeli~\ref{tab:wyniki_stat}, a~komplet 150 pomiarów w~Załączniku~\ref{app:wyniki}.
+
+\input{tex/tabele_rozdzial4}
+
+\subsubsection{$N = 10^8$}
+Czas spada z~0,178479~s dla $T=1$ (1,00$\times$) do 0,037451~s dla $T=12$ (4,77$\times$). Minimum 0,026357~s wystąpiło przy $T=45$ (6,77$\times$), a~dla $T=50$ czas wyniósł 0,026865~s (6,64$\times$). Dla $T \ge 12$ średnia to 0,031034~s, mediana 0,029854~s, a~odchylenie standardowe 0,006726~s. Największy skok widać przy $T=31$ (0,067933~s). Maksymalny błąd wyniósł $6{,}33\cdot10^{-13}$ ($T=1$), minimalny $8{,}88\cdot10^{-16}$ ($T=39$). Estymaty Amdahla: $p=0{,}9187$ ($T=6$) i~$p=0{,}8620$ ($T=12$).
+
+\subsubsection{$N = 10^9$}
+Czas spada z~1,570620~s (1,00$\times$) do 0,264384~s dla $T=12$ (5,94$\times$). Minimum 0,237806~s przypadło na $T=18$ (6,60$\times$), dla $T=50$ czas to 0,246348~s (6,38$\times$). Dla $T \ge 12$ średnia wynosi 0,262364~s, mediana 0,253370~s, a~odchylenie 0,026119~s. Pik wystąpił przy $T=34$ (0,377471~s). Maksymalny błąd to $1{,}98\cdot10^{-13}$ ($T=5$), minimalny 0 ($T=47$), czyli wynik identyczny z~wartością odniesienia w~zapisanej precyzji. Estymaty: $p=0{,}8499$ ($T=6$), $p=0{,}9073$ ($T=12$).
+
+\subsubsection{$N = 3\cdot10^9$}
+Czas spada z~4,656293~s (1,00$\times$) do 0,843882~s dla $T=12$ (5,52$\times$). Minimum 0,714256~s zmierzono przy $T=21$ (6,52$\times$), dla $T=50$ -- 0,801635~s (5,81$\times$). Dla $T \ge 12$ średnia to 0,831170~s, mediana 0,802744~s, odchylenie 0,102276~s. Pik wystąpił przy $T=38$ (1,198462~s). Maksymalny błąd: $1{,}41\cdot10^{-13}$ ($T=1$), minimalny: $8{,}88\cdot10^{-16}$ ($T=15$). Estymaty: $p=0{,}9175$ ($T=6$), $p=0{,}8932$ ($T=12$).
+
+\textbf{Uwaga interpretacyjna:} minima przy $T=45$, $18$ i~$21$ to fluktuacje pojedynczego pomiaru w~systemie Windows. Nie oznaczają realnego przyspieszenia wynikającego z~użycia więcej niż 12 wątków, ponieważ procesor ma tylko 12 wątków logicznych. Powyżej tej wartości wątki muszą się przełączać, a~krzywe pozostają w~przybliżeniu płaskie, z~pojedynczymi skokami.
+
+\subsection{Obciążenie procesora w Menedżerze zadań}
+
+Pracę jednego wątku przedstawia rys.~\ref{rys:tm_1}: o~godz.~20:03 użycie CPU wynosiło 28\% przy 3,40~GHz (270 procesów, 5167 wątków, 138~780 dojść).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{rys/tm_1.png}
+	\caption{Menedżer zadań podczas obliczeń na 1 wątku}\label{rys:tm_1}
+\end{figure}
+
+Przy 12 wątkach procesor był w~pełni obciążony. Na rys.~\ref{rys:tm_12} (godz.~20:00) widać 100\% CPU przy 3,40~GHz (271 procesów, 5059 wątków, 138~156 dojść).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{rys/tm_12.png}
+	\caption{Menedżer zadań podczas obliczeń na 12 wątkach}\label{rys:tm_12}
+\end{figure}
+
+Dla 50 wątków, jak pokazuje rys.~\ref{rys:tm_50}, utrzymywało się 100\% obciążenia na wszystkich 12 wykresach przy 3,40~GHz (czas pracy systemu 0:22:56:41, 270 procesów, 5114 wątków, 138~202 dojść). Widoczne są też rozmiary pamięci podręcznej: L1 576~KB, L2 3,0~MB, L3 16,0~MB.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{rys/tm_50.png}
+	\caption{Menedżer zadań podczas obliczeń na 50 wątkach}\label{rys:tm_50}
+\end{figure}
+
+Licznik ,,Wątki'' obejmuje wszystkie wątki systemu Windows i~aplikacji działających w~tle, a~nie tylko wątki badanego programu, dlatego nie zmienia się o~liczbę $T$ w~czytelny sposób. Jeden w~pełni zajęty wątek to około 8--9\% mocy 12 wątków logicznych; pozostała część odczytu 28\% to obciążenie tła.

@@ -1,0 +1,18 @@
+# Doxyfile 1.18.0
+
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "Projekt P5 - Obliczanie liczby PI"
+PROJECT_BRIEF          = "Wielowatkowe calkowanie numeryczne (C++17)"
+OUTPUT_DIRECTORY       = docs
+OUTPUT_LANGUAGE        = Polish
+EXTRACT_ALL            = NO
+INPUT                  = main.cpp
+INPUT_ENCODING         = UTF-8
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_TREEVIEW      = YES
+PAGE_OUTLINE_PANEL     = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO

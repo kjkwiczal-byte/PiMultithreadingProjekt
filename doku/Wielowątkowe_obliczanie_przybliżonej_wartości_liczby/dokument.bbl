@@ -1,0 +1,300 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{stroustrup}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=4975813514faee20fb6fcdb39a08af6f}{%
+           family={Stroustrup},
+           familyi={S\bibinitperiod},
+           given={Bjarne},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Gliwice}%
+      }
+      \list{publisher}{1}{%
+        {Helion}%
+      }
+      \strng{namehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{fullhash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{fullhashraw}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{bibnamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorbibnamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authornamehash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorfullhash}{4975813514faee20fb6fcdb39a08af6f}
+      \strng{authorfullhashraw}{4975813514faee20fb6fcdb39a08af6f}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Język C++. Kompendium wiedzy}
+      \field{year}{2014}
+    \endentry
+    \entry{cppthread}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{cppreference.com: std::thread}
+      \verb{urlraw}
+      \verb https://en.cppreference.com/w/cpp/thread/thread
+      \endverb
+      \verb{url}
+      \verb https://en.cppreference.com/w/cpp/thread/thread
+      \endverb
+    \endentry
+    \entry{doxygen}{online}{}{}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labeltitlesource}{title}
+      \field{title}{Doxygen Manual}
+      \verb{urlraw}
+      \verb https://www.doxygen.nl/manual/index.html
+      \endverb
+      \verb{url}
+      \verb https://www.doxygen.nl/manual/index.html
+      \endverb
+    \endentry
+    \entry{python}{online}{}{}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labeltitlesource}{title}
+      \field{title}{Python 3 Documentation}
+      \verb{urlraw}
+      \verb https://docs.python.org/3/
+      \endverb
+      \verb{url}
+      \verb https://docs.python.org/3/
+      \endverb
+    \endentry
+    \entry{matplotlib}{online}{}{}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labeltitlesource}{title}
+      \field{title}{Matplotlib Documentation}
+      \verb{urlraw}
+      \verb https://matplotlib.org/stable/
+      \endverb
+      \verb{url}
+      \verb https://matplotlib.org/stable/
+      \endverb
+    \endentry
+    \entry{progit}{book}{}{}
+      \name{author}{2}{}{%
+        {{hash=8f4ee0c97dee95179ce1e79e846dd298}{%
+           family={Chacon},
+           familyi={C\bibinitperiod},
+           given={Scott},
+           giveni={S\bibinitperiod}}}%
+        {{hash=50418136ff59fed99760e32ba5613c51}{%
+           family={Straub},
+           familyi={S\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Apress}%
+      }
+      \strng{namehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{fullhash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{fullhashraw}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{bibnamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorbibnamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authornamehash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorfullhash}{1764b95256df68c84d8a593fc2dfa143}
+      \strng{authorfullhashraw}{1764b95256df68c84d8a593fc2dfa143}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{Pro Git}
+      \field{year}{2014}
+      \verb{urlraw}
+      \verb https://git-scm.com/book
+      \endverb
+      \verb{url}
+      \verb https://git-scm.com/book
+      \endverb
+    \endentry
+    \entry{gemini}{online}{}{}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{title}{Google Gemini -- dokumentacja}
+      \verb{urlraw}
+      \verb https://ai.google.dev/gemini-api/docs
+      \endverb
+      \verb{url}
+      \verb https://ai.google.dev/gemini-api/docs
+      \endverb
+    \endentry
+    \entry{openai}{online}{}{}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{title}{OpenAI -- dokumentacja}
+      \verb{urlraw}
+      \verb https://platform.openai.com/docs
+      \endverb
+      \verb{url}
+      \verb https://platform.openai.com/docs
+      \endverb
+    \endentry
+    \entry{anthropic}{online}{}{}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labeltitlesource}{title}
+      \field{title}{Anthropic -- dokumentacja}
+      \verb{urlraw}
+      \verb https://docs.claude.com
+      \endverb
+      \verb{url}
+      \verb https://docs.claude.com
+      \endverb
+    \endentry
+    \entry{copilot}{online}{}{}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labeltitlesource}{title}
+      \field{title}{GitHub Copilot Documentation}
+      \verb{urlraw}
+      \verb https://docs.github.com/en/copilot
+      \endverb
+      \verb{url}
+      \verb https://docs.github.com/en/copilot
+      \endverb
+    \endentry
+    \entry{fortuna}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=39e73491bd10472ecb77b93b63c7132b}{%
+           family={Fortuna},
+           familyi={F\bibinitperiod},
+           given={Zenon},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=a70dfc5c88fa569aad5aa24a7cf6e45a}{%
+           family={Macukow},
+           familyi={M\bibinitperiod},
+           given={Bohdan},
+           giveni={B\bibinitperiod}}}%
+        {{hash=9e8b22c2cd083e38f977c9fa5216a029}{%
+           family={Wąsowski},
+           familyi={W\bibinitperiod},
+           given={Janusz},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Warszawa}%
+      }
+      \list{publisher}{1}{%
+        {WNT}%
+      }
+      \strng{namehash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{fullhash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{fullhashraw}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{bibnamehash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{authorbibnamehash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{authornamehash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{authorfullhash}{659ee86f6956477bbdde0b869a399cbe}
+      \strng{authorfullhashraw}{659ee86f6956477bbdde0b869a399cbe}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Metody numeryczne}
+      \field{year}{2012}
+    \endentry
+    \entry{ieee754}{manual}{}{}
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{{IEEE} Standard for Floating-Point Arithmetic ({IEEE} Std 754-2019)}
+      \field{year}{2019}
+    \endentry
+    \entry{williams}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=497c5804c01683eb601dd96d50e19909}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Anthony},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Manning Publications}%
+      }
+      \strng{namehash}{497c5804c01683eb601dd96d50e19909}
+      \strng{fullhash}{497c5804c01683eb601dd96d50e19909}
+      \strng{fullhashraw}{497c5804c01683eb601dd96d50e19909}
+      \strng{bibnamehash}{497c5804c01683eb601dd96d50e19909}
+      \strng{authorbibnamehash}{497c5804c01683eb601dd96d50e19909}
+      \strng{authornamehash}{497c5804c01683eb601dd96d50e19909}
+      \strng{authorfullhash}{497c5804c01683eb601dd96d50e19909}
+      \strng{authorfullhashraw}{497c5804c01683eb601dd96d50e19909}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2}
+      \field{title}{{C++} Concurrency in Action}
+      \field{year}{2019}
+    \endentry
+    \entry{cpplambda}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{cppreference.com: Lambda expressions}
+      \verb{urlraw}
+      \verb https://en.cppreference.com/w/cpp/language/lambda
+      \endverb
+      \verb{url}
+      \verb https://en.cppreference.com/w/cpp/language/lambda
+      \endverb
+    \endentry
+    \entry{cppaccumulate}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{cppreference.com: std::accumulate}
+      \verb{urlraw}
+      \verb https://en.cppreference.com/w/cpp/algorithm/accumulate
+      \endverb
+      \verb{url}
+      \verb https://en.cppreference.com/w/cpp/algorithm/accumulate
+      \endverb
+    \endentry
+    \entry{cppclock}{online}{}{}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labeltitlesource}{title}
+      \field{title}{cppreference.com: std::chrono::steady\_clock}
+      \verb{urlraw}
+      \verb https://en.cppreference.com/w/cpp/chrono/steady_clock
+      \endverb
+      \verb{url}
+      \verb https://en.cppreference.com/w/cpp/chrono/steady_clock
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

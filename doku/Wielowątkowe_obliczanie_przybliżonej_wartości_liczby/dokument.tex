@@ -1,0 +1,98 @@
+%╔════════════════════════════╗
+%║	  Szablon dostosował	  ║
+%║	mgr inż. Dawid Kotlarski  ║
+%║		  06.10.2024		  ║
+%╚════════════════════════════╝
+\documentclass[12pt,twoside,a4paper,openany]{article}
+
+    \input{preambula_pakiety.tex}
+    \input{preambula_ustawienia.tex}
+
+    %polecenia zdefiniowane w pakiecie strona_tytulowa.sty
+    \title{Wielowątkowe obliczanie przybliżonej wartości liczby \texorpdfstring{$\pi$}{pi} metodą całkowania numerycznego z~wykorzystaniem C++17 (std::thread, wyrażenia lambda) oraz narzędzi AI}
+    \author{Kamil Kwiczal}
+    \authorI{}
+    \authorII{}
+
+    \uczelnia{AKADEMIA NAUK STOSOWANYCH \\W NOWYM SĄCZU}
+    \instytut{Wydział Nauk Inżynieryjnych}
+    \kierunek{Katedra Informatyki}
+    \praca{DOKUMENTACJA PROJEKTOWA}
+    \przedmiot{Programowanie zaawansowane -- projekt P5 (jednoosobowy)}
+    \prowadzacy{mgr inż. Dawid Kotlarski}
+    \rokakademicki{2026/2027}
+    \rok{2026}
+    \repozytorium{kjkwiczal-byte/PiMultithreadingProjekt}
+  
+
+
+
+
+\begin{document}
+
+    \renewcommand{\figurename}{Rys.}    %musi byc pod \begin{document}, bo w~tym miejscu pakiet 'babel' narzuca swoje ustawienia
+    \renewcommand{\tablename}{Tab.}     %j.w.
+    \thispagestyle{empty}               %na tej stronie: brak numeru
+    \stronatytulowa                     %strona tytułowa tworzona przez pakiet strona_tytulowa.tex
+
+ \pagestyle{fancy}
+
+    \newpage
+
+    %formatowanie spisu treści (musi zmieścić się na jednej stronie)
+    \renewcommand{\cfttoctitlefont}{\Large\bfseries\sffamily}
+    \renewcommand{\cftsecfont}{\bfseries\sffamily}
+    \renewcommand{\cftsubsecfont}{\sffamily}
+
+    \begingroup
+        \linespread{1}\selectfont
+        \setlength{\parskip}{0pt}
+        \setlength{\cftparskip}{0pt}
+        \setlength{\cftbeforesecskip}{3pt}
+        \setlength{\cftbeforesubsecskip}{0pt}
+        \setlength{\cftbeforetoctitleskip}{0pt}
+        \setlength{\cftaftertoctitleskip}{8pt}
+        \setcounter{tocdepth}{2}
+        \tableofcontents
+        \thispagestyle{fancy}
+        \newpage
+    \endgroup
+
+%%%%%%%%%%%%%%%%%%% treść główna dokumentu %%%%%%%%%%%%%%%%%%%%%%%%%
+
+   \input{tex/rozdzial1.tex}
+   \input{tex/rozdzial2.tex}
+   \input{tex/rozdzial3.tex}
+   \input{tex/rozdzial4.tex}
+   \input{tex/rozdzial5.tex}
+   \input{tex/zalacznik_a.tex}
+   \input{tex/zalacznik_b.tex}
+
+
+%%%%%%%%%%%%%%%%%%% koniec treść główna dokumentu %%%%%%%%%%%%%%%%%%%%%
+	\newpage
+    \addcontentsline{toc}{section}{Literatura}
+	\printbibliography
+
+    \newpage
+    \hypersetup{linkcolor=black}
+    \renewcommand{\cftparskip}{3pt}
+    \clearpage
+    \renewcommand{\cftloftitlefont}{\Large\bfseries\sffamily}
+    \listoffigures
+    \addcontentsline{toc}{section}{Spis rysunków}
+	\thispagestyle{fancy}
+
+    \newpage
+    \renewcommand{\cftlottitlefont}{\Large\bfseries\sffamily}
+    \def\listtablename{Spis tabel}
+    \addcontentsline{toc}{section}{Spis tabel}\listoftables
+	\thispagestyle{fancy}
+
+	\newpage
+	\renewcommand{\cftlottitlefont}{\Large\bfseries\sffamily}
+	\renewcommand\lstlistlistingname{Spis listingów}
+	\addcontentsline{toc}{section}{Spis listingów}\lstlistoflistings
+	\thispagestyle{fancy}
+
+\end{document}

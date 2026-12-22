@@ -1,0 +1,140 @@
+\newpage
+\section{Wnioski, rejestr promptów i ocena narzędzi AI}
+
+\subsection{Wnioski wydajnościowe}
+
+\begin{itemize}
+	\item \textbf{Czy czas maleje?} Tak, wyraźnie do około 12 wątków. Dalej krzywe się wypłaszczają i~wahają, więc czas nie maleje monotonicznie (rys.~\ref{rys:wykres_pi}).
+	\item \textbf{Najkrótsze czasy:} 0,026357~s ($N=10^8$, $T=45$), 0,237806~s ($N=10^9$, $T=18$), 0,714256~s ($N=3\cdot10^9$, $T=21$). Są to pojedyncze pomiary; praktycznym wyborem pozostaje $T=12$.
+	\item \textbf{Rdzenie fizyczne i~SMT:} 6 rdzeni daje główną część przyspieszenia. SMT współdzieli jednostki wykonawcze, a~pętla intensywnie używa dzielenia zmiennoprzecinkowego, więc 12 wątków nie daje przyspieszenia 12-krotnego.
+	\item \textbf{Taktowanie:} czas obliczeń zależy od częstotliwości rdzeni. Może się ona różnić przy obciążeniu jednego i~wszystkich rdzeni (boost, temperatura, plan zasilania), co wpływa na przyspieszenie względem $T=1$.
+	\item \textbf{Pamięć podręczna L1--L3:} program nie przetwarza dużych tablic, a~zmienne robocze mieszczą się w~rejestrach lub L1. Rozmiar L2 i~L3 ma więc niewielkie znaczenie.
+	\item \textbf{Obciążenie tła:} inne procesy zabierają czas procesora i~powodują skoki, szczególnie widoczne przy krótkich pomiarach ($N=10^8$).
+	\item \textbf{Flaga \texttt{-O3}:} włącza agresywne optymalizacje; bez opcji typu \texttt{-ffast-math} kompilator zachowuje jednak kolejność sumowania zmiennoprzecinkowego. Nie mierzono czasów dla innych poziomów optymalizacji.
+	\item \textbf{Inny komputer} da inne wyniki, ponieważ ma inną liczbę rdzeni i~wątków, mikroarchitekturę, taktowanie, chłodzenie, system i~kompilator. Punkt wypłaszczenia zwykle leży w~okolicy liczby wątków logicznych, choć w~procesorach z~rdzeniami o~różnej wydajności przebieg może być bardziej złożony.
+\end{itemize}
+
+\subsection{Ocena użytych modeli AI}
+
+Gemini wygenerował \texttt{main.cpp} w~jednym podejściu: program skompilował się za pierwszym razem, bez błędów kompilacji i~poprawek algorytmicznych, z~poprawnymi nagłówkami i~bez wycieków pamięci w~normalnym przebiegu. Kodu nie trzeba było generować ponownie. ChatGPT sprawdził się jako recenzent: potwierdził poprawność i~wskazał luki odporności na błędy. Claude posłużył do złożenia dokumentacji. W~skrócie: do generowania i~uruchomienia -- Gemini, do audytu -- ChatGPT, do dokumentacji -- Claude.
+
+\textbf{Podwójne sprawdzenie.} Ocena kodu przez model innego producenta zmniejsza ryzyko, że autor kodu bezkrytycznie potwierdzi własne założenia. Nie jest to dowód poprawności: oba modele mogą popełnić ten sam błąd, więc wnioski trzeba weryfikować testami i~lekturą kodu.
+
+\textbf{Wersje narzędzi.} Korzystano z~interfejsów przeglądarkowych dostępnych w~grudniu 2026~r. Ich możliwości i~zasady dostępu mogą się zmieniać, dlatego oceny dotyczą tylko przebiegu tego projektu.
+
+\textbf{Bezpieczeństwo i~prywatność.} Do darmowych czatów chmurowych nie należy wklejać kluczy API, haseł ani poufnego kodu. W~tym projekcie przetwarzany był kod edukacyjny.
+
+\subsection{Krytyczna refleksja nad AI w programowaniu}
+
+\textbf{Jakie są zagrożenia?} Przekonująco brzmiące, lecz błędne odpowiedzi, kopiowanie kodu bez zrozumienia, ukryte luki (np. parsowanie \texttt{1e9} jako 1), wyciek poufnych danych i~osłabienie własnych umiejętności.
+
+\textbf{Czy należy korzystać z~AI?} Tak, jako z~pomocy, przy zachowaniu odpowiedzialności autora za wynik i~zgodnie z~zasadami prowadzącego.
+
+\textbf{W~czym pomaga, a~w~czym przeszkadza?} Pomaga w~szkicowaniu kodu, wyjaśnianiu, diagnostyce i~dokumentacji. Przeszkadza, gdy proponuje rozwiązania zbyt rozbudowane, nie zna stanu komputera użytkownika lub zachęca do pominięcia samodzielnej analizy.
+
+\textbf{Jak definiować prompty?} Podawać cel, kontekst, pliki, wymagania, format odpowiedzi i~kryteria oceny. Prompt P5-3 z~listą sześciu pytań dał uporządkowany audyt, natomiast bardzo krótki P5-1 zadziałał dzięki załączonej treści zadania i~wcześniejszemu sposobowi pracy.
+
+\textbf{Czy osoba bez wiedzy programistycznej może dziś programować?} Może uzyskać działający prosty program, ale trudno jej go ocenić i~uruchomić. Pokazały to trzy sytuacje: polecenie \texttt{pip} nie było rozpoznawane (PATH), skrypt nie był zapisany (Ctrl+S), a~w~Menedżerze zadań obserwowano początkowo GPU zamiast CPU. Żadna nie wynikała z~błędu algorytmu, a~każda wymagała rozumienia środowiska.
+
+\textbf{Jaka jest przyszłość AI?} Można oczekiwać ściślejszej integracji z~narzędziami programistycznymi i~większej samodzielności asystentów. Tym ważniejsze będą umiejętności formułowania wymagań, testowania i~krytycznej weryfikacji.
+
+\subsection{Rejestr promptów}
+\label{sec:prompty}
+
+Użyte prompty zestawiono w~tabeli~\ref{tab:prompty}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Rejestr promptów}\label{tab:prompty}
+	\begin{tabular}{L{1.2cm}L{2.0cm}L{5.0cm}L{4.4cm}}
+		\toprule
+		\textbf{ID} & \textbf{Model} & \textbf{Cel} & \textbf{Wynik}\\
+		\midrule
+		P5-1 & Gemini & wygenerowanie rozwiązania zadania & poprawny kod od 1.~podejścia\\
+		P5-2 & Gemini & uruchomienie i~pomiary & rozwiązane problemy środowiskowe\\
+		P5-3 & ChatGPT & audyt \texttt{main.cpp} & ocena i~lista ulepszeń\\
+		P5-4 & Claude & dokumentacja LaTeX & archiwum \texttt{Dokumentacja\_PI.zip}\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection{P5-1 (Gemini)}
+\textbf{Treść} (z~załączonym plikiem \texttt{zadanie5.pdf}):
+\begin{quote}
+,,Nowy dzien nowy projekt zrob go tak jak zawsze''
+\end{quote}
+\textbf{Cel:} rozpoczęcie projektu. \textbf{Ocena:} kod skompilował się za pierwszym razem. \textbf{Poprawki:} brak algorytmicznych. Sformułowanie ,,tak jak zawsze'' zależy od kontekstu rozmów i~nie byłoby powtarzalne u~innej osoby.
+
+\subsubsection{P5-2 (Gemini)}
+\textbf{Treść} (streszczenie serii pytań): konfiguracja Release a~\texttt{g++ -O3}, gotowy skrypt \texttt{benchmark.py}, błąd \texttt{pip}/PATH, niezapisany plik oraz Menedżer zadań. \textbf{Cel:} przeprowadzenie pomiarów. \textbf{Ocena:} trafna diagnostyka. \textbf{Poprawki:} przełączenie z~GPU na CPU i~wykonanie zrzutu w~trakcie liczenia.
+
+\subsubsection{P5-3 (ChatGPT -- audyt)}
+Pełną treść przedstawia listing~\ref{lst:prompt_p53}.
+
+\begin{lstlisting}[caption={Prompt P5-3 przekazany do ChatGPT},label={lst:prompt_p53},numbers=none]
+Sprawdź poniższy program w języku C++, który oblicza przybliżoną wartość liczby PI metodą całkowania numerycznego (metoda prostokątów z punktem środkowym) z użyciem wielowątkowości (std::thread) i wyrażeń lambda. Oceń w punktach:
+1. Czy wzór matematyczny i logika algorytmu są poprawne?
+2. Czy występują wyścigi danych (data race), zakleszczenia, false sharing albo wycieki pamięci?
+3. Czy podział przedziału między wątki (wraz z resztą z dzielenia i przypadkiem, gdy liczba wątków > liczba podprzedziałów) jest poprawny?
+4. Czy typy danych (unsigned long long, double) zabezpieczają przed przepełnieniem i czy walidacja danych wejściowych jest wystarczająca?
+5. Czy biblioteki i sposób pomiaru czasu (std::chrono::steady_clock) są dobrane poprawnie?
+6. Co ewentualnie można byłoby ulepszyć?
+\end{lstlisting}
+
+\textbf{Cel:} niezależna weryfikacja. \textbf{Ocena:} odpowiedź uporządkowana i~użyteczna (podrozdział~\ref{sec:audyt}). \textbf{Poprawki:} rekomendacje pozostawiono jako kierunek rozwoju.
+
+\subsubsection{P5-4 (Claude)}
+\textbf{Treść} (streszczenie): na bazie szablonu LaTeX z~wcześniejszego projektu oraz plików \texttt{main.cpp} i~\texttt{benchmark.py} przygotować dokumentację o~zadanej strukturze, z~wycinkami kodu o~prawdziwych numerach linii, odwołaniami do rysunków, tabel i~listingów, rzeczywistymi pozycjami bibliografii, bez kompilacji, spakowaną do \texttt{Dokumentacja\_PI.zip}. \textbf{Cel:} skład dokumentacji. \textbf{Ocena i~poprawki:} dokument wymaga kompilacji i~przeglądu przez autora w~Overleafie.
+
+\subsection{Błędy i iteracje}
+
+Napotkane problemy zawiera tabela~\ref{tab:bledy}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Błędy i iteracje}\label{tab:bledy}
+	\begin{tabular}{L{0.6cm}L{4.0cm}L{3.8cm}L{4.2cm}}
+		\toprule
+		\textbf{Nr} & \textbf{Objaw / błąd} & \textbf{Przyczyna} & \textbf{Poprawka}\\
+		\midrule
+		1 & \texttt{pip is not recognized} & brak \texttt{pip} w~PATH & \texttt{py -m pip install matplotlib}\\
+		2 & pusty lub stary \texttt{benchmark.py} & niezapisany plik w~VS Code & zapis Ctrl+S przed uruchomieniem\\
+		3 & niewłaściwe zrzuty z~Menedżera zadań & zakładka GPU lub zrzut po zakończeniu pętli & przełączenie na CPU i~zrzut w~trakcie $N = 3$~mld\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Obecny kod a rekomendacje produkcyjne}
+
+Różnice między badaną wersją a~zaleceniami z~audytu przedstawia tabela~\ref{tab:rekomendacje}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Obecny main.cpp a rekomendacje z audytu}\label{tab:rekomendacje}
+	\begin{tabular}{L{3.2cm}L{4.4cm}L{5.4cm}}
+		\toprule
+		\textbf{Obszar} & \textbf{Obecnie} & \textbf{Rekomendacja}\\
+		\midrule
+		Parsowanie & \texttt{std::stoull}, \texttt{std::stoul} & \texttt{std::from\_chars} i~kontrola całego napisu\\
+		Liczba wątków & brak limitu & \texttt{std::min} z~limitem opartym na \texttt{hardware\_concurrency()} i~$N$\\
+		Błędy wątków & brak obsługi & przechwycenie \texttt{std::system\_error}, dołączenie już uruchomionych wątków lub \texttt{std::jthread} (C++20)\\
+		Sumowanie & zwykłe \texttt{double} & sumowanie kompensowane Kahana\\
+		False sharing & sąsiednie elementy wektora & \texttt{alignas(64)}\\
+		Tryb interaktywny & \texttt{long long}, możliwy częściowy odczyt & odczyt napisu i~to samo parsowanie co w~CLI\\
+		\texttt{calculatePi()} & brak kontroli argumentów & walidacja wewnątrz funkcji\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Podsumowanie i kierunki rozwoju}
+
+Powstał działający wielowątkowy program obliczający $\pi$ wraz ze skryptem pomiarowym. Dla 12 wątków uzyskano przyspieszenie od 4,77 do 5,94 raza, a~dokładność ograniczała arytmetyka \texttt{double}, nie sama metoda. Możliwe kierunki rozwoju:
+
+\begin{itemize}
+	\item metoda Simpsona o~zbieżności $O(N^{-4})$ (w~\texttt{double} pozwala uzyskać podobną dokładność przy mniejszym $N$),
+	\item testy jednostkowe w~GoogleTest,
+	\item mediana z~wielu powtórzeń każdego pomiaru,
+	\item zarządzanie wątkami przez \texttt{std::jthread},
+	\item wygenerowanie dokumentacji HTML narzędziem Doxygen,
+	\item test porównawczy na innym procesorze.
+\end{itemize}

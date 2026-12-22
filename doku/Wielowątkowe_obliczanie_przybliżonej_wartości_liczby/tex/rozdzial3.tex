@@ -1,0 +1,97 @@
+\newpage
+\section{Projektowanie}
+
+\subsection{Architektura i pliki}
+
+Program obliczeniowy (C++) oddzielono od narzędzia pomiarowego (Python). Pliki projektu i~ich role zebrano w~tabeli~\ref{tab:pliki}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Pliki projektu}\label{tab:pliki}
+	\begin{tabular}{L{3.6cm}L{9.8cm}}
+		\toprule
+		\textbf{Plik} & \textbf{Zawartość}\\
+		\midrule
+		\texttt{main.cpp} & funkcja \texttt{calculatePi()} i~obsługa wejścia w~\texttt{main()}\\
+		\texttt{benchmark.py} & seria pomiarów, zapis CSV i~wykresu\\
+		\texttt{wyniki\_pi.csv} & kolumny \texttt{N}, \texttt{Watki}, \texttt{PI}, \texttt{Czas\_s}\\
+		\texttt{wykres\_pi.png} & wykres czasu w~funkcji liczby wątków\\
+		\texttt{.gitignore} & wykluczenie \texttt{*.exe} i~\texttt{\_\_pycache\_\_/}\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Program działa w~dwóch trybach. W~trybie CLI (\texttt{argc == 3}) wywołanie ma postać \texttt{pi\_calc.exe N T}, a~wartości odczytywane są z~\texttt{argv}. Bez argumentów (\texttt{argc == 1}) program pyta o~$N$ i~$T$ i~wczytuje je przez \texttt{std::cin}. Inna liczba argumentów powoduje wypisanie sposobu użycia.
+
+\subsection{Schemat blokowy}
+
+Przepływ sterowania pokazuje rys.~\ref{rys:schemat}.
+
+\begin{figure}[H]
+	\centering
+	\begin{tikzpicture}[
+		font=\footnotesize\linespread{1}\selectfont,
+		blok/.style={draw, rectangle, align=center, minimum height=8mm, inner sep=4pt},
+		kraniec/.style={blok, rounded corners=4mm},
+		strz/.style={-{Stealth[length=2mm]}},
+		node distance=6mm
+	]
+		\node[kraniec] (start) {START: \texttt{main(argc, argv)}};
+		\node[blok, below=of start] (we) {odczyt $N$, $T$ (CLI lub \texttt{std::cin}) i~walidacja};
+		\node[blok, below=of we] (init) {wektory \texttt{partialSums}, \texttt{threads}\\start \texttt{std::chrono::steady\_clock}};
+		\node[blok, below=14mm of init, xshift=-4.3cm] (w0) {wątek 0 (lambda)\\\texttt{localSum}\\$\to$ \texttt{partialSums[0]}};
+		\node[blok, below=14mm of init] (w1) {wątek $t$ (lambda)\\\texttt{localSum}\\$\to$ \texttt{partialSums[t]}};
+		\node[blok, below=14mm of init, xshift=4.3cm] (wn) {wątek $T-1$ (lambda)\\\texttt{localSum}\\$\to$ \texttt{partialSums[T-1]}};
+		\node[blok, below=14mm of w1] (join) {\texttt{join()} i~\texttt{std::accumulate}};
+		\node[blok, below=of join] (wy) {stop zegara, wypisanie $\pi$ i~czasu};
+		\node[kraniec, below=of wy] (stop) {\texttt{return 0}};
+		\draw[strz] (start) -- (we);
+		\draw[strz] (we) -- (init);
+		\foreach \w in {w0,w1,wn} {
+			\draw[strz] (init.south) -- ++(0,-6mm) -| (\w.north);
+			\draw[strz] (\w.south) |- ([yshift=6mm]join.north) -- (join.north);
+		}
+		\draw[strz] (join) -- (wy);
+		\draw[strz] (wy) -- (stop);
+	\end{tikzpicture}
+	\caption{Schemat blokowy programu (błędne dane kończą go kodem 1)}\label{rys:schemat}
+\end{figure}
+
+Lambda przechwytuje \texttt{partialSums} przez referencję, a~\texttt{t}, \texttt{currentStart}, \texttt{currentEnd} i~\texttt{step} przez wartość, dzięki czemu każdy wątek ma własną kopię swoich granic \cite{cpplambda}. Wątek sumuje do zmiennej lokalnej i~tylko raz zapisuje wynik do elementu o~własnym indeksie. Rozmiar wektora nie zmienia się w~czasie pracy wątków, a~odczyt wyników następuje po \texttt{join()}. Nie ma więc wyścigu danych i~nie są potrzebne muteksy.
+
+\subsection{Walidacja i przypadki brzegowe}
+
+Zachowanie obecnej wersji \texttt{main.cpp} opisuje tabela~\ref{tab:walidacja}. Luki omówiono w~audycie (podrozdział~\ref{sec:audyt}).
+
+\begin{table}[H]
+	\centering\footnotesize\linespread{1.05}\selectfont
+	\caption{Walidacja i przypadki brzegowe}\label{tab:walidacja}
+	\begin{tabular}{L{3.2cm}L{6.0cm}L{3.8cm}}
+		\toprule
+		\textbf{Przypadek} & \textbf{Zachowanie obecnego kodu} & \textbf{Ocena / luka}\\
+		\midrule
+		$N=0$ lub $T=0$ & komunikat i~kod 1 (linie 116, 121, 133--136) & obsłużone\\
+		$T>N$ & nadmiarowe wątki mają pusty zakres i~zwracają 0 & wynik poprawny, zbędny narzut\\
+		$N=3\cdot10^9$ & mieści się w~\texttt{unsigned long long} & obsłużone\\
+		wartość ujemna w~CLI & odrzucana, gdy \texttt{-} jest pierwszym znakiem (linia 96) & spacja przed minusem omija test\\
+		tekst, np. \texttt{abc} & wyjątek przechwycony (linie 107--109) & obsłużone\\
+		np. \texttt{100abc}, \texttt{1e9} & \texttt{std::stoull} czyta tylko początek (\texttt{1e9} daje 1) & \textbf{luka}\\
+		bardzo duże $T$ & brak limitu; wyjątek z~\texttt{std::thread} nie jest przechwytywany & \textbf{luka}: nagłe zakończenie programu\\
+		np. \texttt{4.5} w~trybie interaktywnym & odczytane zostaje 4, reszta pozostaje w~strumieniu & \textbf{luka}\\
+		wywołanie \texttt{calculatePi()} z~zerem & brak kontroli wewnątrz funkcji (dzielenie przy liniach 30, 35--36) & \textbf{luka} przy ponownym użyciu\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Metodyka pracy z AI i systemem Git}
+
+Pracę podzielono między trzy modele w~kolejności Gemini $\to$ ChatGPT $\to$ Claude: Gemini wygenerował kod i~pomagał w~uruchomieniu, ChatGPT niezależnie go audytował, a~Claude złożył dokumentację. Rejestr promptów zawiera podrozdział~\ref{sec:prompty}. Kod przechowywany jest w~repozytorium \texttt{PiMultithreadingProjekt} na koncie \texttt{kjkwiczal-byte} \cite{progit}. Obejmuje ono pliki z~tabeli~\ref{tab:pliki}, a~\texttt{.gitignore} zawiera wpisy przedstawione na listingu~\ref{lst:gitignore}.
+
+\begin{lstlisting}[caption={Zawartość pliku .gitignore},label={lst:gitignore}]
+*.exe
+__pycache__/
+\end{lstlisting}
+
+\subsection{Plan badań wydajnościowych}
+
+Plan obejmuje $3 \times 50 = 150$ pomiarów dla $N \in \{10^8, 10^9, 3\cdot10^9\}$ i~$T \in [1, 50]$. Skrypt zapisuje wyniki do CSV i~tworzy wykres. Dodatkowo obciążenie procesora obserwowane jest w~Menedżerze zadań Windows dla 1, 12 i~50 wątków. Każdą konfigurację mierzy się raz, co ogranicza wiarygodność pojedynczych wartości i~zostało uwzględnione przy interpretacji.

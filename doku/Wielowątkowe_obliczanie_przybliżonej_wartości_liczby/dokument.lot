@@ -1,0 +1,18 @@
+\babel@toc {polish}{}\relax 
+\contentsline {table}{\numberline {{1}.1}{\ignorespaces Wymagania funkcjonalne i niefunkcjonalne}}{3}{table.1.1}%
+\contentsline {table}{\numberline {{1}.2}{\ignorespaces Środowisko programowe}}{4}{table.caption.1}%
+\contentsline {table}{\numberline {{1}.3}{\ignorespaces Parametry komputera testowego}}{5}{table.caption.2}%
+\contentsline {table}{\numberline {{1}.4}{\ignorespaces Narzędzia AI, ich producenci i rola w projekcie P5}}{5}{table.caption.3}%
+\contentsline {table}{\numberline {{1}.5}{\ignorespaces Czaty przeglądarkowe AI a GitHub Copilot w IDE}}{6}{table.caption.4}%
+\contentsline {table}{\numberline {{2}.1}{\ignorespaces Teoretyczny błąd metody a precyzja typu double}}{7}{table.caption.5}%
+\contentsline {table}{\numberline {{2}.2}{\ignorespaces Obliczenia metodą punktu środkowego dla $N=4$}}{8}{table.caption.6}%
+\contentsline {table}{\numberline {{2}.3}{\ignorespaces Złożoność faz algorytmu}}{9}{table.caption.7}%
+\contentsline {table}{\numberline {{3}.1}{\ignorespaces Pliki projektu}}{10}{table.caption.8}%
+\contentsline {table}{\numberline {{3}.2}{\ignorespaces Walidacja i przypadki brzegowe}}{12}{table.caption.10}%
+\contentsline {table}{\numberline {{4}.1}{\ignorespaces Oceny z audytu ChatGPT}}{19}{table.caption.12}%
+\contentsline {table}{\numberline {{4}.2}{\ignorespaces Porównanie czasów obliczeń oraz przyspieszenia $S = t_1 / t_T$ dla wybranych liczb wątków i trzech rozmiarów podziału $N$}}{21}{table.caption.14}%
+\contentsline {table}{\numberline {{4}.3}{\ignorespaces Podsumowanie statystyczne wyników pomiarów, błędu bezwzględnego przybliżenia liczby $\pi $ oraz estymacji frakcji równoległej $p$ (prawo Amdahla)}}{21}{table.caption.15}%
+\contentsline {table}{\numberline {{5}.1}{\ignorespaces Rejestr promptów}}{27}{table.caption.19}%
+\contentsline {table}{\numberline {{5}.2}{\ignorespaces Błędy i iteracje}}{28}{table.caption.20}%
+\contentsline {table}{\numberline {{5}.3}{\ignorespaces Obecny main.cpp a rekomendacje z audytu}}{29}{table.caption.21}%
+\contentsline {table}{\numberline {{A}.1}{\ignorespaces Pełne zestawienie 150 pomiarów czasu wykonania, przyspieszenia $S = t_1/t_T$ oraz błędu bezwzględnego $|\pi _{\text {obl}} - \pi |$ z pliku \texttt {wyniki\_pi.csv}}}{30}{table.A.1}%

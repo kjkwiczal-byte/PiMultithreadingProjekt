@@ -1,0 +1,94 @@
+\newpage
+\section{Analiza problemu}
+
+\subsection{Wyprowadzenie całki}
+
+Ponieważ $(\arctan x)' = \frac{1}{1+x^2}$, liczbę $\pi$ można zapisać jako całkę oznaczoną:
+\begin{equation}\label{eq:calka}
+	\int_0^1 \frac{4}{1+x^2}\,dx = 4\bigl[\arctan x\bigr]_0^1 = 4\cdot\frac{\pi}{4} = \pi .
+\end{equation}
+Przedział $[0,1]$ dzieli się na $N$ równych części o~szerokości $h$, a~funkcję oblicza w~środku każdej z~nich \cite{fortuna}:
+\begin{equation}\label{eq:wezly}
+	h = \frac{1}{N}, \qquad x_i = \frac{i+0{,}5}{N}, \qquad i = 0,1,\ldots,N-1,
+\end{equation}
+\begin{equation}\label{eq:suma}
+	S_N = h\sum_{i=0}^{N-1} \frac{4}{1+x_i^2} \approx \pi .
+\end{equation}
+Wzór~\eqref{eq:calka} określa wartość dokładną, a~wzory~\eqref{eq:wezly} i~\eqref{eq:suma} są bezpośrednio zaimplementowane w~programie.
+
+\subsection{Analiza błędu kwadratury}
+
+Dla $f(x) = \frac{4}{1+x^2}$ pochodne wynoszą:
+\begin{equation}
+	f'(x) = -\frac{8x}{(1+x^2)^2}, \qquad f''(x) = \frac{8(3x^2-1)}{(1+x^2)^3}.
+\end{equation}
+Na przedziale $[0,1]$ największa wartość $|f''(x)|$ wynosi 8 (dla $x=0$). Błąd metody punktu środkowego spełnia więc oszacowanie \cite{fortuna}:
+\begin{equation}\label{eq:blad}
+	E_N = |S_N - \pi| \le \frac{(1-0)\,h^2}{24}\max|f''(x)| = \frac{1}{3N^2},
+\end{equation}
+czyli metoda ma zbieżność rzędu $O(N^{-2})$. Wartości oszacowania~\eqref{eq:blad} porównano w~tabeli~\ref{tab:blad} z~epsilonem maszynowym typu \texttt{double} w~standardzie IEEE~754 \cite{ieee754}, $\varepsilon_{mach} \approx 2{,}22\cdot10^{-16}$.
+
+\begin{table}[H]
+	\centering
+	\caption{Teoretyczny błąd metody a precyzja typu double}\label{tab:blad}
+	\begin{tabular}{ccc}
+		\toprule
+		$N$ & $1/(3N^2)$ & Relacja do $\varepsilon_{mach}$\\
+		\midrule
+		$10^8$ & $3{,}33\cdot10^{-17}$ & mniejszy\\
+		$10^9$ & $3{,}33\cdot10^{-19}$ & znacznie mniejszy\\
+		$3\cdot10^9$ & $3{,}70\cdot10^{-20}$ & znacznie mniejszy\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Dla wszystkich badanych $N$ błąd samej metody leży poniżej precyzji zapisu liczb. Zmierzone błędy (podrozdział~\ref{sec:wyniki}) dochodzą do rzędu $10^{-13}$, a~więc w~praktyce dominują błędy zaokrągleń gromadzące się podczas sumowania. Dalsze zwiększanie $N$ nie poprawia dokładności w~arytmetyce \texttt{double}.
+
+\subsection{Przykład krok po kroku dla $N=4$}
+
+Dla $N=4$ krok wynosi $h = 0{,}25$. Kolejne składniki sumy przedstawia tabela~\ref{tab:n4}.
+
+\begin{table}[H]
+	\centering
+	\caption{Obliczenia metodą punktu środkowego dla $N=4$}\label{tab:n4}
+	\begin{tabular}{ccccc}
+		\toprule
+		$i$ & Przedział & $x_i$ & $f(x_i)$ & $h\cdot f(x_i)$\\
+		\midrule
+		0 & $[0{,}00;\,0{,}25]$ & 0,1250 & 3,93846154 & 0,98461538\\
+		1 & $[0{,}25;\,0{,}50]$ & 0,3750 & 3,50684932 & 0,87671233\\
+		2 & $[0{,}50;\,0{,}75]$ & 0,6250 & 2,87640449 & 0,71910112\\
+		3 & $[0{,}75;\,1{,}00]$ & 0,8750 & 2,26548673 & 0,56637168\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Suma ostatniej kolumny daje $S_4 = 3{,}14680052$. Błąd $|S_4-\pi| = 5{,}21\cdot10^{-3}$ mieści się w~oszacowaniu $\frac{1}{3\cdot4^2} = \frac{1}{48} \approx 2{,}08\cdot10^{-2}$.
+
+\subsection{Podział pracy, przyspieszenie i złożoność}
+
+Iteracje dzielone są na $T$ ciągłych bloków. Niech $q = \lfloor N/T \rfloor$ oraz $r = N \bmod T$. Pierwsze $r$ wątków otrzymuje $q+1$ iteracji, a~pozostałe $q$, więc obciążenia różnią się najwyżej o~jedną iterację.
+
+Przyspieszenie $S(T) = t_1/t_T$ opisuje prawo Amdahla, w~którym $p$ oznacza część programu dającą się zrównoleglić \cite{williams}:
+\begin{equation}
+	S(T) = \frac{1}{(1-p) + p/T}
+	\quad\Longrightarrow\quad
+	p = \frac{1 - 1/S(T)}{1 - 1/T}.
+\end{equation}
+Estymacja z~pomiarów dla $T=6$ i~$T=12$ daje $p \approx 0{,}85$--$0{,}92$. Jest to wartość \emph{efektywna}: obejmuje nie tylko kod sekwencyjny, lecz także narzut wątków, pracę systemu i~ograniczenia sprzętu. Procesor ma 6 rdzeni fizycznych i~12 wątków logicznych dzięki SMT. Dwa wątki logiczne współdzielą jednostki wykonawcze jednego rdzenia, dlatego powyżej $T=6$ nie należy oczekiwać przyrostu proporcjonalnego do $T$. Złożoność poszczególnych faz podaje tabela~\ref{tab:zlozonosc}.
+
+\begin{table}[H]
+	\centering
+	\caption{Złożoność faz algorytmu}\label{tab:zlozonosc}
+	\begin{tabular}{lcc}
+		\toprule
+		Faza & Czas & Pamięć\\
+		\midrule
+		Podział przedziału i~start wątków & $\Theta(T)$ & $\Theta(T)$\\
+		Pętla obliczeniowa (równolegle) & $\Theta(N/T)$ & $\Theta(1)$ na wątek\\
+		\texttt{join} i~redukcja wyników & $\Theta(T)$ & $\Theta(1)$\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Czas w~modelu z~$T$ procesorami wynosi $\Theta(N/T + T)$. Przy $T$ większym od liczby wątków logicznych pętla nie przyspiesza już zgodnie z~$N/T$.

@@ -1,0 +1,7 @@
+*.exe
+__pycache__/
+docs/
+.vs/
+x64/
+Debug/
+Release/

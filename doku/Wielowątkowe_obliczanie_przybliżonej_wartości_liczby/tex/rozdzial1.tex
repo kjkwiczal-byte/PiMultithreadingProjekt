@@ -1,0 +1,129 @@
+\newpage
+\section{Wstęp i analiza zadania projektowego}
+
+\subsection{Cel i zakres}
+
+Celem projektu P5 jest napisanie w~języku C++17 wielowątkowego programu obliczającego przybliżoną wartość liczby $\pi$ metodą całkowania numerycznego, zbadanie jego wydajności oraz krytyczna ocena narzędzi AI użytych podczas pracy. Zakres obejmuje pięć zadań:
+
+\begin{enumerate}
+	\item analizę matematyczną metody (całka, kwadratura punktu środkowego, błąd),
+	\item zaprojektowanie architektury programu i~walidacji danych wejściowych,
+	\item implementację w~C++17 i~Pythonie wraz z~komentarzami Doxygen,
+	\item automatyzację 150 pomiarów czasu oraz analizę obciążenia procesora,
+	\item krytyczną ocenę narzędzi AI wraz z~rejestrem promptów.
+\end{enumerate}
+
+Wątki tworzone są klasą \texttt{std::thread} ze standardowej biblioteki C++ \cite{stroustrup,cppthread}. Ten sam kod źródłowy jest przenośny: w~systemach Linux i~Unix implementacje biblioteki standardowej opierają się na wątkach POSIX (\texttt{pthread}), a~w~systemie Windows na mechanizmach Win32 (bezpośrednio lub przez warstwę pośrednią, zależnie od kompilatora).
+
+\subsection{Wymagania funkcjonalne i niefunkcjonalne}
+
+Wymagania funkcjonalne (WF) i~niefunkcjonalne (WN) wraz z~kryteriami ich weryfikacji zebrano w~tabeli~\ref{tab:wymagania}.
+
+{\small\linespread{1.05}\selectfont
+\begin{longtable}{L{1.2cm}L{2.4cm}L{5.0cm}L{4.4cm}}
+	\caption{Wymagania funkcjonalne i niefunkcjonalne}\label{tab:wymagania}\\
+	\toprule
+	\textbf{ID} & \textbf{Kategoria} & \textbf{Opis} & \textbf{Kryterium weryfikacji}\\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{Kategoria} & \textbf{Opis} & \textbf{Kryterium weryfikacji}\\
+	\midrule
+	\endhead
+	\bottomrule
+	\endfoot
+	WF-1 & Obliczenia & Kwadratura metodą punktu środkowego & Wynik zbliżony do $\pi$\\
+	WF-2 & Interfejs & Parametry z~CLI lub ze strumienia \texttt{std::cin} & Działają oba tryby\\
+	WF-3 & Współbieżność & \texttt{std::thread} i~wyrażenie lambda & Przegląd kodu\\
+	WF-4 & Pomiar & Pomiar \texttt{steady\_clock}, wypisanie $\pi$ i~czasu & Komunikaty na wyjściu\\
+	WF-5 & Automatyzacja & Skrypt Python zapisujący CSV i~wykres & Pliki \texttt{wyniki\_pi.csv}, \texttt{wykres\_pi.png}\\
+	WF-6 & Audyt & Audyt kodu w~drugim czacie AI & Zapis oceny (rozdz.~4)\\
+	\midrule
+	WN-1 & Niezawodność & Brak wyścigów danych i~wycieków (RAII) & Przegląd kodu i~audyt\\
+	WN-2 & Dokumentacja & Komentarze Doxygen (\texttt{@file}, \texttt{@brief}, \texttt{@param}, \texttt{@return}) & Obecność znaczników\\
+	WN-3 & Zakres danych & \texttt{unsigned long long} dla $N = 3\cdot10^9$ & Poprawny wynik dla największego $N$\\
+	WN-4 & Kontrola wersji & Repozytorium GitHub & Historia w~repozytorium\\
+	WN-5 & Higiena repozytorium & Plik \texttt{.gitignore} (\texttt{*.exe}, \texttt{\_\_pycache\_\_/}) & Brak plików wynikowych w~repozytorium\\
+\end{longtable}
+}
+
+\subsection{Środowisko sprzętowe i programowe}
+
+Narzędzia programowe zestawiono w~tabeli~\ref{tab:srodowisko}, a~parametry komputera testowego w~tabeli~\ref{tab:sprzet}. Dokumentację kodu przygotowano w~konwencji Doxygen \cite{doxygen}, skrypt w~języku Python \cite{python} z~biblioteką Matplotlib \cite{matplotlib}, a~wersjonowanie oparto na systemie Git \cite{progit}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Środowisko programowe}\label{tab:srodowisko}
+	\begin{tabular}{L{3.6cm}L{9.8cm}}
+		\toprule
+		\textbf{Element} & \textbf{Zastosowanie}\\
+		\midrule
+		VS Code & edycja kodu i~terminal\\
+		g++ & kompilacja z~opcjami \texttt{-std=c++17 -O3 -pthread}\\
+		Python 3.14 & pomiary; matplotlib 3.11.2, numpy 2.5.5, pillow 13.0.0\\
+		Doxygen & dokumentacja z~komentarzy w~kodzie\\
+		Git i~GitHub & \texttt{kjkwiczal-byte/PiMultithreadingProjekt}\\
+		Overleaf & skład dokumentacji (pdfLaTeX + biber)\\
+		Modele AI & Gemini, ChatGPT, Claude\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Opcja \texttt{-O3} włącza wysoki poziom optymalizacji kompilatora g++ i~pełni rolę odpowiednika konfiguracji \textit{Release} znanej ze środowisk IDE. Program kompiluje się poleceniem \texttt{g++ -std=c++17 -O3 -pthread main.cpp -o pi\_calc.exe}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Parametry komputera testowego}\label{tab:sprzet}
+	\begin{tabular}{L{3.6cm}L{9.8cm}}
+		\toprule
+		\textbf{Parametr} & \textbf{Wartość}\\
+		\midrule
+		Procesor & AMD Ryzen 5 2600, 6 rdzeni / 12 wątków, 3,40~GHz\\
+		Pamięć podręczna & L1 576~KB, L2 3,0~MB, L3 16,0~MB\\
+		Pamięć RAM & 16~GB\\
+		Karta graficzna & NVIDIA GeForce GTX 1650 (nieużywana w~obliczeniach)\\
+		System & Windows 11\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Porównanie narzędzi AI}
+\label{sec:porownanie_ai}
+
+W~projekcie użyto trzech czatów przeglądarkowych \cite{gemini,openai,anthropic}, a~punktem odniesienia jest GitHub Copilot \cite{copilot} znany z~wcześniejszego projektu. Ich role i~ograniczenia opisuje tabela~\ref{tab:ai}. Jest to ocena z~perspektywy tego projektu, a~nie ogólny ranking.
+
+\begin{table}[H]
+	\centering\footnotesize\linespread{1.05}\selectfont
+	\caption{Narzędzia AI, ich producenci i rola w projekcie P5}\label{tab:ai}
+	\begin{tabular}{L{1.9cm}L{1.9cm}L{2.5cm}L{3.2cm}L{2.8cm}}
+		\toprule
+		\textbf{Narzędzie} & \textbf{Producent} & \textbf{Rola w~P5} & \textbf{Mocne strony} & \textbf{Ograniczenia}\\
+		\midrule
+		Gemini & Google & generator \texttt{main.cpp}, \texttt{benchmark.py} i~diagnostyka & poprawny kod od 1.~podejścia, jasne wyjaśnienia krok po kroku, trafna diagnostyka (PATH/pip, Ctrl+S, GPU a~CPU) & brak bezpośredniego wglądu w~lokalne pliki i~terminal VS Code\\
+		\addlinespace
+		ChatGPT & OpenAI & niezależny audytor krzyżowy \texttt{main.cpp} & ustrukturyzowany audyt (matematyka, data race, false sharing, RAII, \texttt{double} a~$2^{53}$), praktyczne uwagi produkcyjne & ryzyko przeinżynierowania prostego projektu, brak wglądu w~lokalne środowisko\\
+		\addlinespace
+		Claude & Anthropic & skład wieloplikowej dokumentacji LaTeX (\texttt{Dokumentacja\_PI.zip}) & sprawna praca na szablonie z~projektu Merge Sort & brak kompilacji w~docelowym Overleafie, limity darmowego planu\\
+		\addlinespace
+		GitHub Copilot & GitHub (Microsoft) & punkt odniesienia z~projektu Merge Sort (IDE) & widzi otwarte pliki i~ścieżki, szybko uzupełnia kod i~testy & mniej wygodny przy długich audytach i~składzie dokumentacji\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Różnice między czatami w~przeglądarce a~asystentem wbudowanym w~środowisko programistyczne przedstawia tabela~\ref{tab:czat_ide}.
+
+\begin{table}[H]
+	\centering\small
+	\caption{Czaty przeglądarkowe AI a GitHub Copilot w IDE}\label{tab:czat_ide}
+	\begin{tabular}{L{3.4cm}L{4.9cm}L{4.9cm}}
+		\toprule
+		\textbf{Kryterium} & \textbf{Czat w~przeglądarce} & \textbf{Copilot w~IDE}\\
+		\midrule
+		Kontekst projektu & to, co wklejono lub załączono & otwarte pliki i~struktura projektu\\
+		Całe moduły & wygodne na podstawie opisu zadania & możliwe, naturalne przy rozbudowie kodu\\
+		Audyt teoretyczny & wygodne, długie odpowiedzi & mniej wygodny\\
+		Integracja z~IDE & kopiowanie ręczne & bezpośrednia\\
+		Diagnostyka terminala & po wklejeniu komunikatu & blisko terminala i~kodu\\
+		\bottomrule
+	\end{tabular}
+\end{table}
